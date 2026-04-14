@@ -1,0 +1,43 @@
+body {
+    margin: 0; padding: 0; height: 100vh;
+    background-color: #000; overflow: hidden;
+    display: flex; justify-content: center; align-items: center;
+    font-family: 'Arial Black', sans-serif;
+    touch-action: none;
+}
+
+#status {
+    color: #00ff00; position: absolute; top: 30px;
+    font-size: 18px; text-align: center; width: 100%; z-index: 10;
+}
+
+#prankBtn {
+    width: 65px; height: 65px;
+    background-color: red; color: white;
+    font-size: 10px; font-weight: bold;
+    border: 3px solid white; border-radius: 50%;
+    position: absolute; z-index: 100;
+    cursor: pointer;
+    box-shadow: 0 0 15px red;
+    
+    /* Kelajuan asal 2 saat */
+    animation: lariGila 2s infinite cubic-bezier(0.1, 0.7, 1.0, 0.1);
+}
+
+@keyframes lariGila {
+    0%   { top: 15%; left: 15%; }
+    20%  { top: 80%; left: 40%; }
+    40%  { top: 20%; left: 80%; }
+    60%  { top: 50%; left: 10%; }
+    80%  { top: 85%; left: 75%; }
+    100% { top: 15%; left: 15%; }
+}
+
+#videoLayer {
+    display: none; position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: black; z-index: 200;
+    justify-content: center; align-items: center;
+}
+
+video { width: 100%; }

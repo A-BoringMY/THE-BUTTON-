@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Ultimate Scam</title>
+    <link rel="stylesheet" href="Butang.css">
+</head>
+<body onclick="terlepas()">
+
+    <h1 id="status">SPAM TAP UNTUK MENANG! ⚡</h1>
+
+    <button id="prankBtn" onclick="cubaMenang(event)">TAP!</button>
+
+    <div id="videoLayer">
+        <video id="marioVid" playsinline>
+            <source src="Mario.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <audio id="sonicAudio" src="Sonic.mp3">
+
+    <script>
+        const v = document.getElementById('marioVid');
+        const s = document.getElementById('sonicAudio');
+        const b = document.getElementById('prankBtn');
+        const st = document.getElementById('status');
+
+        let fasaDua = false; // Untuk tahu dia dah lepas 10% luck ke belum
+        let klikFasaDua = 0; // Kira 5 klik terakhir
+        const HAD_AKHIR = 5;
+
+        s.volume = 1.0; 
+        v.volume = 0.3; 
+
+        function terlepas() {
+            s.currentTime = 0;
+            s.play().catch(() => {});
+        }
+
+        function cubaMenang(e) {
+            e.stopPropagation();
+            
+            // JIKA DIA DAH LEPAS 10% LUCK (MASUK FASA 2)
+            if (fasaDua) {
+                klikFasaDua++;
+                let baki = HAD_AKHIR - klikFasaDua;
+
+                if (klikFasaDua >= HAD_AKHIR) {
+                    // AKHIRNYA MENANG!
+                    document.getElementById('videoLayer').style.display = 'flex';
+                    v.play();
+                    b.style.display = 'none';
+                    st.style.display = 'none';
+                } else {
+                    // MESEJ PROVOKASI FASA 2
+                    st.innerText = "SIKIT LAGI! LAGI " + baki + " KALI! 🔥";
+                    st.style.color = "orange";
+                    s.currentTime = 0;
+                    s.play();
+                    b.style.animationDuration = "0.3s"; // Lagi laju gila masa fasa akhir!
+                }
+                return;
+            }
+
+            // JIKA MASIH DALAM FASA 1 (10% CHANCE)
+            let nasib = Math.random();
+
+            if (nasib < 0.1) {
+                // DIA BERTUAH DAPAT 10%, TAPI KENA 5 KALI LAGI!
+                fasaDua = true;
+                st.innerText = "PELUANG MUNCUL! TEKAN 5 KALI LAGI! 🔥";
+                st.style.color = "yellow";
+                s.currentTime = 0;
+                s.play();
+            } else {
+                // 90% PELUANG UNTUK KENA SCAM BIASA
+                st.innerText = "YOU'RE TOO SLOW! 😂";
+                st.style.color = "red";
+                s.currentTime = 0;
+                s.play();
+                
+                b.style.animationDuration = "0.5s"; 
+                setTimeout(() => {
+                    st.innerText = "SPAM TAP UNTUK MENANG! ⚡";
+                    st.style.color = "#00ff00";
+                    b.style.animationDuration = "2s";
+                }, 800);
+            }
+        }
+    </script>
+
+</body>
+</html>
